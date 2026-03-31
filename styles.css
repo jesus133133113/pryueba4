@@ -1,0 +1,3231 @@
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+/* --- Cards de recetas con fondo suave y colores diferenciados --- */
+.receta-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.11);
+    transition: transform 0.35s cubic-bezier(.2,1.2,.2,1), box-shadow 0.27s, background 0.8s;
+    cursor: pointer;
+    border: 2.5px solid var(--border-color);
+    position: relative;
+    /* EL COLOR DE FONDO SE CAMBIA POR JS EN LÍNEA */
+}
+
+.receta-card:hover {
+    transform: translateY(-7px) scale(1.025) rotate(-1deg);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.17);
+}
+
+.receta-title {
+    font-size: 1.13rem;
+    margin-bottom: 8px;
+    color: #432b1e;
+    letter-spacing: 0.5px;
+    font-weight: bold;
+}
+
+.receta-category {
+    display: inline-block;
+    background: #ffbe88bb;
+    color: #fff;
+    padding: 3px 12px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+}
+
+.receta-img {
+    height: 160px;
+    width: 100%;
+    object-fit: cover;
+    border-bottom: 2px solid #fff5e2;
+    filter: brightness(0.96) saturate(1.08);
+    transition: filter 0.3s;
+}
+
+.receta-card:hover .receta-img {
+    filter: brightness(1.04) saturate(1.13);
+}
+
+/* Responsive para cards */
+@media (max-width: 700px) {
+    .receta-card {
+        border-radius: 10px;
+    }
+    .receta-img {
+        height: 120px;
+    }
+    .receta-title {
+        font-size: 1em;
+    }
+}
+
+/* Modo oscuro */
+body.dark-theme {
+    --dark: #f4f4f4;
+    --light: #333;
+    --white: #222;
+    --gray: #444;
+    --text-color: #f4f4f4;
+    --bg-color: #222;
+    --card-bg: #333;
+    --modal-bg: rgba(0,0,0,0.8);
+    --border-color: #444;
+}
+
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    background: var(--primary);
+    color: var(--white);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    display: inline-block;
+    margin-right: 2rem;
+}
+
+header nav {
+    display: inline-block;
+}
+
+#menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+#nav-menu {
+    display: flex;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+#nav-menu li {
+    margin: 0 10px;
+}
+
+#nav-menu a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+#nav-menu a:hover, #nav-menu a.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Grid de recetas */
+.recetas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.receta-card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+}
+
+.receta-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.receta-img {
+    height: 180px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.receta-info {
+    padding: 15px;
+}
+
+.receta-title {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.receta-category {
+    display: inline-block;
+    background: var(--secondary);
+    color: var(--white);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+}
+
+.receta-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: var(--white);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--modal-bg);
+    overflow-y: auto;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    margin: 2% auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 900px;
+    position: relative;
+    transition: background-color 0.3s;
+    border: 1px solid var(--border-color);
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--gray);
+}
+
+.close:hover {
+    color: var(--dark);
+}
+
+/* Detalle receta */
+.detalle-header {
+    display: flex;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.detalle-img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-right: 20px;
+    border: 3px solid var(--primary);
+}
+
+.detalle-info h2 {
+    margin-bottom: 10px;
+    color: var(--text-color);
+    font-size: 1.8rem;
+}
+
+.detalle-info .category {
+    background: var(--secondary);
+    color: var(--white);
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.detalle-section {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: var(--light);
+    border-radius: 8px;
+    border-left: 4px solid var(--primary);
+}
+
+.detalle-section h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 5px;
+}
+
+.detalle-section ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.detalle-section ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    padding-left: 25px;
+}
+
+.detalle-section ul li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* Cronograma */
+.cronograma {
+    background: var(--light);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 25px;
+    border: 1px solid var(--border-color);
+}
+
+.cronograma h3 {
+    margin-bottom: 20px;
+    color: var(--primary);
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+.cronograma-info {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    color: var(--dark);
+}
+
+.dias-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.dia {
+    width: 45px;
+    height: 45px;
+    border: 2px solid var(--gray);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    background: var(--white);
+}
+
+.dia:hover {
+    background: var(--primary);
+    color: var(--white);
+    transform: scale(1.1);
+}
+
+.dia.used {
+    background: var(--secondary);
+    color: var(--white);
+    border-color: var(--secondary);
+}
+
+.progreso-bar {
+    height: 20px;
+    background: var(--gray);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progreso-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+/* Comentarios */
+.comentarios-section {
+    margin-top: 30px;
+    padding: 20px;
+    background: var(--light);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.comentarios-section h3 {
+    color: var(--primary);
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+.comentario {
+    background: var(--white);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--secondary);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.comentario .autor {
+    font-weight: bold;
+    color: var(--secondary);
+    font-size: 1.1rem;
+}
+
+.comentario .fecha {
+    font-size: 0.8rem;
+    color: var(--gray);
+    margin-bottom: 8px;
+}
+
+.comentario .texto {
+    line-height: 1.6;
+}
+
+.nuevo-comentario {
+    margin-top: 25px;
+    padding: 20px;
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.nuevo-comentario h4 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.nuevo-comentario textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    min-height: 120px;
+    background: var(--white);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+}
+
+.nuevo-comentario textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.nuevo-comentario button {
+    margin-top: 15px;
+    background: var(--primary);
+    color: var(--white);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: block;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+.nuevo-comentario button:hover {
+    background: var(--secondary);
+}
+
+/* Favoritos */
+.favorito-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--white);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.favorito-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 15px;
+    border: 2px solid var(--primary);
+}
+
+.favorito-item h4 {
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.favorito-item span {
+    color: var(--secondary);
+    font-size: 0.9rem;
+}
+
+/* Configuración */
+.config-options {
+    padding: 25px 0;
+}
+
+.config-item {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: var(--light);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.config-item label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.config-item select,
+.config-item input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+.config-item select:focus,
+.config-item input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+#save-config {
+    background: var(--primary);
+    color: var(--white);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    margin-top: 20px;
+    display: block;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+#save-config:hover {
+    background: var(--secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #menu-btn {
+        display: block;
+    }
+    
+    #nav-menu {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: var(--primary);
+        flex-direction: column;
+        padding: 10px 0;
+        z-index: 101;
+    }
+    
+    #nav-menu.active {
+        display: flex;
+    }
+    
+    .recetas-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+    
+    .detalle-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .detalle-img {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 5% auto;
+        padding: 15px;
+    }
+    
+    .dias-container {
+        justify-content: center;
+    }
+    
+    .dia {
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .recetas-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        width: 98%;
+        margin: 2% auto;
+        padding: 10px;
+    }
+    
+    .detalle-section {
+        padding: 10px;
+    }
+    
+    .cronograma {
+        padding: 15px;
+    }
+    
+    .comentarios-section {
+        padding: 15px;
+    }
+    
+    .nuevo-comentario {
+        padding: 15px;
+    }
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-content {
+    animation: fadeIn 0.3s ease;
+}
+
+.receta-card {
+    animation: fadeIn 0.5s ease;
+}
+
+/* Botón de pantalla completa */
+.fullscreen-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 999;
+    display: none;
+    transition: all 0.3s;
+}
+
+.fullscreen-btn:hover {
+    background: var(--secondary);
+    transform: scale(1.1);
+}
+
+.modal:target .fullscreen-btn {
+    display: block;
+}
+/* PORTADA BIENVENIDA */
+.portada {
+  min-height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #fffbe6 0%, #ffe5ec 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 9999;
+}
+
+.portada-contenido {
+  text-align: center;
+  background: rgba(255,255,255,0.9);
+  padding: 40px 32px 28px 32px;
+  border-radius: 30px;
+  box-shadow: 0 6px 36px rgba(0,0,0,0.11);
+}
+
+.portada-titulo {
+  font-size: 2.7em;
+  color: #c65353;
+  margin-bottom: 0.4em;
+  text-shadow: 1px 1px #fff8;
+}
+
+.portada-subtitulo {
+  font-size: 1.1em;
+  color: #4CAF50;
+  margin-bottom: 1.8em;
+}
+
+.portada-btn {
+  font-size: 1.1em;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(90deg, #ffb976, #ffbeee);
+  color: #333;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 18px rgba(255, 186, 120, 0.13);
+  transition: background 0.3s, transform 0.2s;
+}
+.portada-btn:hover {
+  background: linear-gradient(90deg, #ffc886, #ffd2f7);
+  transform: scale(1.05);
+}
+
+/* Mensaje de bienvenida flotante */
+.bienvenida-mensaje {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4CAF50;
+  color: #fff;
+  padding: 12px 34px;
+  border-radius: 18px;
+  font-size: 1.15em;
+  font-weight: bold;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.bienvenida-mensaje.mostrar {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Ocultar portada */
+.portada.oculto {
+  display: none !important;
+}
+header {
+  background: linear-gradient(90deg, #ffb976 0%, #ffbeee 100%);
+  color: #333;
+  box-shadow: 0 2px 14px rgba(0,0,0,0.08);
+  border-bottom: 2px solid #ffd2f7;
+}
+header h1, header .titulo-principal {
+  color: #c65353;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  font-size: 1.4em;
+  margin: 0;
+}
+/* Fondo llamativo verde para modales, detalle de receta y configuraciones */
+
+.modal-content,
+#detalle-receta,
+#modal-config .modal-content,
+#modal-favoritos .modal-content {
+  background: linear-gradient(135deg, #b2f7cc 0%, #60e3a3 100%);
+  color: #20482e;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px #60e3a344;
+  border: 2.5px solid #22bb88;
+}
+
+/* Opcional: mejora la legibilidad del texto en el fondo verde */
+.modal-content h2,
+.modal-content h3,
+#detalle-receta h2,
+#detalle-receta h3,
+#modal-config h2,
+#modal-favoritos h2 {
+  color: #125d2b;
+  text-shadow: 0 1px 0 #fff8;
+}
+
+.modal-content p,
+#detalle-receta p,
+#modal-config p,
+#modal-favoritos p {
+  color: #20482e;
+}
+
+/* Mejorar contraste en botones dentro de modales */
+.modal-content .btn,
+#detalle-receta .btn,
+#modal-config .btn,
+#modal-favoritos .btn {
+  background: linear-gradient(90deg, #22bb88 60%, #60e3a3 100%);
+  color: #fff;
+  border: none;
+}
+.modal-content .btn:hover,
+#detalle-receta .btn:hover,
+#modal-config .btn:hover,
+#modal-favoritos .btn:hover {
+  background: linear-gradient(90deg, #43e18e 0%, #b2f7cc 100%);
+  color: #125d2b;
+}
+
+/* Si usas backdrop o fondo semi-transparente detrás del modal, oscurece un poco */
+.modal {
+  background: rgba(50, 90, 50, 0.30); /* Un verde oscuro suave, no negro */
+}
+
+/* Si el fondo de las cards de receta dentro del modal se traslapa, lo forzamos también */
+.modal-content .receta-card, #detalle-receta .receta-card {
+  background: #e0ffe8 !important;
+  border-color: #60e3a3 !important;
+}
+/* --- Calendario/Cronograma destacado --- */
+.cronograma {
+    background: linear-gradient(135deg, #fff7e6 0%, #ffe6b8 100%);
+    border-radius: 14px;
+    margin-top: 25px;
+    border: 2.5px solid #ffbe88;
+    box-shadow: 0 4px 18px #ffe0a444;
+    padding: 24px 14px;
+}
+
+.cronograma h3 {
+    color: #ff9800;
+    font-size: 1.26em;
+    letter-spacing: 0.7px;
+    text-shadow: 0 1px 0 #fff8;
+}
+
+.dias-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.dia {
+    width: 44px;
+    height: 44px;
+    border: 2.2px solid #ffbe88;
+    border-radius: 10px;
+    background: #fffbe6;
+    color: #ff9800;
+    font-weight: bold;
+    font-size: 1.05em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.28s cubic-bezier(.4,1.8,.5,1);
+    box-shadow: 0 2px 10px #fffbe660;
+}
+
+.dia:hover {
+    background: #ffbe88;
+    color: #fff;
+    transform: scale(1.12);
+}
+
+.dia.used,
+.dia.selected {
+    background: linear-gradient(135deg, #ff9800 60%, #ffd699 100%);
+    color: #fff;
+    border-color: #ff9800;
+    box-shadow: 0 3px 10px #ff980044;
+    animation: diaPop 0.22s;
+}
+
+@keyframes diaPop {
+    from { transform: scale(.9);}
+    to { transform: scale(1);}
+}
+/* --- Testimonios destacados --- */
+.comentarios-section, .testimonios-section {
+    background: linear-gradient(135deg, #e6f0fa 0%, #e7c6ff 100%);
+    border-radius: 14px;
+    border: 2.5px solid #8f8fff;
+    box-shadow: 0 3px 16px #8f8fff22;
+    margin-top: 30px;
+    padding: 22px 13px;
+}
+
+.comentarios-section h3, .testimonios-section h3 {
+    color: #6a50b8;
+    font-size: 1.18em;
+    letter-spacing: 0.7px;
+}
+
+.nuevo-comentario {
+    background: #fff;
+    border-radius: 10px;
+    border: 2px solid #a0a0ff;
+    margin-top: 20px;
+    padding: 17px 10px;
+    box-shadow: 0 2px 8px #e7c6ff33;
+}
+
+.nuevo-comentario h4 {
+    color: #6a50b8;
+}
+
+.nuevo-comentario textarea {
+    border: 2px solid #b8b8ff;
+    background: #f7f8ff;
+    color: #333;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1em;
+    width: 100%;
+    min-height: 78px;
+    margin-bottom: 10px;
+    transition: border 0.2s;
+}
+.nuevo-comentario textarea:focus {
+    border-color: #6a50b8;
+    outline: none;
+}
+
+.nuevo-comentario button {
+    background: linear-gradient(90deg, #8f8fff 60%, #6a50b8 100%);
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 13px 0;
+    width: 100%;
+    transition: background 0.3s, color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 10px #6a50b822;
+}
+.nuevo-comentario button:hover, .nuevo-comentario button:focus {
+    background: linear-gradient(90deg, #6a50b8 0%, #e7c6ff 100%);
+    color: #fff;
+}
+/* --- Marcos llamativos para botones de navegación de categorías --- */
+#nav-menu a,
+#nav-menu a:visited {
+  border: 2.5px solid transparent;
+  border-radius: 13px;
+  padding: 5px 14px;
+  margin: 0 3px;
+  transition: 
+    border-color 0.3s cubic-bezier(.4,1.8,.5,1),
+    background 0.3s, 
+    color 0.2s;
+  font-weight: 500;
+  letter-spacing: .5px;
+  box-shadow: 0 2px 8px #ffc88622;
+}
+
+#nav-menu a[data-category="piel"]       { border-color: #60e3a3; }
+#nav-menu a[data-category="labios"]     { border-color: #e673a7; }
+#nav-menu a[data-category="cabello"]    { border-color: #ffd600; }
+#nav-menu a[data-category="mascarillas"]{ border-color: #7e57c2; }
+#nav-menu a[data-category="manos"]      { border-color: #ff8a65; }
+#nav-menu a[data-category="nutricion"]  { border-color: #00b8d4; }
+#nav-menu a[data-category="bienestar"]  { border-color: #64b5f6; }
+#nav-menu a#favoritos-btn               { border-color: #ff1744; }
+#nav-menu a#config-btn                  { border-color: #ffb300; }
+#nav-menu a.active,
+#nav-menu a:hover {
+  background: #fffbe6;
+  color: #c65353;
+  border-width: 3.5px;
+  box-shadow: 0 3px 16px #ffc88633;
+}
+
+/* --- Marcos llamativos para botones de acción en las recetas --- */
+.receta-actions .btn,
+.receta-actions button,
+.favorito-item .btn,
+.favorito-item button {
+  border: 2.5px solid #ffd600;
+  box-shadow: 0 2px 10px #ffd60022;
+}
+.receta-actions .btn-primary,
+.receta-actions button.btn-primary {
+  border-color: #60e3a3;
+  box-shadow: 0 2px 10px #60e3a344;
+}
+.receta-actions .btn-danger,
+.receta-actions button.btn-danger {
+  border-color: #ff1744;
+  box-shadow: 0 3px 12px #ff174433;
+}
+
+/* --- Marcos para botones favoritos/configuración en nav o modales --- */
+#nav-menu a#favoritos-btn,
+#modal-favoritos .btn,
+#modal-favoritos button {
+  border-color: #ff1744;
+  box-shadow: 0 2px 10px #ff174422;
+}
+#nav-menu a#config-btn,
+#modal-config .btn,
+#modal-config button {
+  border-color: #ffb300;
+  box-shadow: 0 2px 10px #ffb30022;
+}
+
+/* --- Efecto de "resplandor" al pasar el mouse --- */
+#nav-menu a:hover,
+.receta-actions .btn:hover,
+.favorito-item .btn:hover,
+#modal-favoritos .btn:hover,
+#modal-config .btn:hover {
+  box-shadow: 0 0 0 3.5px #fffbe6, 0 5px 24px #ffd60033;
+  transform: scale(1.05);
+}
+
+/* --- Responsive: botones más pequeños en móvil --- */
+@media (max-width: 700px) {
+  #nav-menu a, #nav-menu a:visited {
+    padding: 4px 7vw;
+    font-size: 0.97em;
+    border-radius: 10px;
+  }
+  .receta-actions .btn, .favorito-item .btn {
+    padding: 8px 7vw;
+    font-size: .97em;
+    border-radius: 10px;
+  }
+}
+/* --- Botones de categorías (navegación) --- */
+#nav-menu a,
+#nav-menu a:visited {
+  border: 2.5px solid transparent;
+  border-radius: 13px;
+  padding: 6px 16px;
+  margin: 0 5px 8px 0;
+  font-weight: 500;
+  transition: 
+    border-color 0.3s,
+    background 0.3s,
+    color 0.2s,
+    box-shadow 0.28s;
+  box-shadow: 0 2px 8px #ffd60022;
+  display: inline-block;
+}
+
+#nav-menu a[data-category="piel"]       { 
+  border-color: #60e3a3; background: #e6fff4; color: #218f6c;
+}
+#nav-menu a[data-category="labios"]     { 
+  border-color: #e673a7; background: #ffe6f4; color: #9c2e68;
+}
+#nav-menu a[data-category="cabello"]    { 
+  border-color: #ffd600; background: #fffde6; color: #bfa600;
+}
+#nav-menu a[data-category="mascarillas"]{ 
+  border-color: #7e57c2; background: #ede6ff; color: #5e3a94;
+}
+#nav-menu a[data-category="manos"]      { 
+  border-color: #ff8a65; background: #fff0ea; color: #b94e2e;
+}
+#nav-menu a[data-category="nutricion"]  { 
+  border-color: #00b8d4; background: #e6faff; color: #006e85;
+}
+#nav-menu a[data-category="bienestar"]  { 
+  border-color: #64b5f6; background: #e6f1ff; color: #1565c0;
+}
+#nav-menu a#favoritos-btn               { 
+  border-color: #ff1744; background: #ffe6ec; color: #c21833;
+}
+#nav-menu a#config-btn                  { 
+  border-color: #ffb300; background: #fffbe6; color: #b36a00;
+}
+
+#nav-menu a.active,
+#nav-menu a:hover {
+  background: linear-gradient(90deg, #fffbe6 70%, #ffe2f7 100%);
+  color: #c65353;
+  border-width: 3.5px;
+  box-shadow: 0 3px 18px #ffd60044;
+}
+
+/* --- Botones de acción dentro de las recetas --- */
+.receta-actions .btn,
+.receta-actions button,
+.favorito-item .btn,
+.favorito-item button {
+  border: 2.5px solid #60e3a3;
+  background: #e6fff4;
+  color: #218f6c;
+  border-radius: 10px;
+  margin: 0 3px;
+  font-size: 1em;
+  box-shadow: 0 2px 9px #60e3a344;
+  transition: 
+    border-color 0.3s,
+    background 0.3s,
+    color 0.2s,
+    box-shadow 0.25s,
+    transform 0.18s;
+}
+.receta-actions .btn.btn-danger, .receta-actions button.btn-danger {
+  border-color: #ff1744;
+  background: #ffe6ec;
+  color: #c21833;
+  box-shadow: 0 2px 10px #ff174422;
+}
+.receta-actions .btn.btn-primary, .receta-actions button.btn-primary {
+  border-color: #ffd600;
+  background: #fffde6;
+  color: #bfa600;
+  box-shadow: 0 2px 9px #ffd60044;
+}
+.receta-actions .btn:hover, .receta-actions button:hover {
+  box-shadow: 0 0 0 2.5px #fffbe6, 0 6px 22px #60e3a344;
+  transform: scale(1.06);
+}
+
+/* --- Responsive botones --- */
+@media (max-width: 700px) {
+  #nav-menu a, #nav-menu a:visited {
+    padding: 4px 7vw;
+    font-size: 0.97em;
+    border-radius: 10px;
+  }
+  .receta-actions .btn, .favorito-item .btn {
+    padding: 8px 7vw;
+    font-size: .97em;
+    border-radius: 10px;
+  }
+}
+/* Botón de corazón (favorito) animado */
+.btn-favorito {
+  background: none;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  font-size: 1.6em;
+  transition: transform 0.18s;
+  padding: 4px 10px;
+}
+.btn-favorito .corazon {
+  color: #ffb6c1;
+  filter: drop-shadow(0 2px 6px #ffb6c157);
+  transition: color 0.22s, filter 0.22s;
+}
+
+.btn-favorito.active .corazon {
+  animation: corazonLate 0.58s cubic-bezier(.4,2.1,.8,1), corazonColor 0.33s;
+  color: #ff1744;
+  filter: drop-shadow(0 5px 16px #ff174433);
+}
+
+@keyframes corazonLate {
+  0% { transform: scale(1);}
+  20%{ transform: scale(1.32);}
+  50%{ transform: scale(0.88);}
+  70%{ transform: scale(1.16);}
+  100%{ transform: scale(1);}
+}
+@keyframes corazonColor {
+  0% { filter: drop-shadow(0 2px 6px #ffb6c157);}
+  100% { filter: drop-shadow(0 5px 16px #ff174433);}
+}
+<!-- Ejemplo de botón de favorito en la receta -->
+<button class="btn-favorito" onclick="toggleFavorito(this)">
+  <span class="corazon">&#10084;</span>
+</button>
+/* Modal con transición de opacidad y escala */
+.modal {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.94);
+  transition: opacity 0.38s cubic-bezier(.5,1.8,.5,1), transform 0.38s cubic-bezier(.5,1.8,.5,1);
+}
+.modal.abierto {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+/* Card de receta con sombra y profundidad */
+.receta-card {
+  box-shadow: 0 4px 24px #0002, 0 1.5px 8px #ffbe8833;
+  transition: box-shadow 0.38s, transform 0.22s;
+}
+.receta-card:hover {
+  box-shadow: 0 10px 32px #ffbe8855, 0 3px 16px #0003;
+  transform: translateY(-8px) scale(1.03) rotate(-1.5deg);
+}
+
+/* Botones con sombra */
+.btn,
+button {
+  box-shadow: 0 2px 10px #ffd60022;
+  transition: box-shadow 0.22s, background 0.25s, color 0.18s, transform 0.18s;
+}
+.btn:hover, button:hover {
+  box-shadow: 0 6px 24px #ffbe8833;
+  transform: scale(1.04);
+}
+/* Toast notification */
+.toast {
+  visibility: hidden;
+  min-width: 220px;
+  background: #ffb976e0;
+  color: #9e2a2b;
+  text-align: center;
+  border-radius: 12px;
+  padding: 14px 24px;
+  position: fixed;
+  left: 50%;
+  bottom: 45px;
+  font-size: 1.07em;
+  box-shadow: 0 6px 30px #ffb97655;
+  transform: translateX(-50%) scale(0.96);
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s, visibility 0.2s;
+  pointer-events: none;
+}
+.toast.show {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  animation: bounceIn 0.5s cubic-bezier(.67,1.8,.34,1.13);
+}
+@keyframes bounceIn {
+  0% { transform: translateX(-50%) scale(0.7);}
+  70%{ transform: translateX(-50%) scale(1.08);}
+  100%{ transform: translateX(-50%) scale(1);}
+}
+/* Variables de color para ambos temas */
+:root {
+  --bg-main: #fffbf7;
+  --bg-card: #fffbe6;
+  --bg-header: linear-gradient(90deg, #ffb976 0%, #ffbeee 100%);
+  --color-text: #222;
+  --color-accent: #9e2a2b;
+  --shadow: 0 2px 16px #ffd2f744;
+}
+
+/* Tema oscuro */
+body.dark {
+  --bg-main: #19181c;
+  --bg-card: #232029;
+  --bg-header: linear-gradient(90deg, #232029 0%, #332440 100%);
+  --color-text: #ffeedd;
+  --color-accent: #ffb976;
+  --shadow: 0 2px 16px #1c0f3d88;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--color-text);
+  transition: background 0.4s, color 0.4s;
+}
+header {
+  background: var(--bg-header);
+  box-shadow: var(--shadow);
+}
+.recetas-grid, .container, main, .receta-card {
+  background: var(--bg-card);
+  color: var(--color-text);
+  transition: background 0.4s, color 0.4s;
+}
+h1, h2, h3, h4 {
+  color: var(--color-accent);
+}
+a, button, .btn {
+  color: var(--color-text);
+  transition: background 0.3s, color 0.3s;
+}
+body.dark {
+  /* Fondo general oscuro */
+  --bg-main: #141218;
+  /* Fondo de tarjetas/recetas más oscuro aún */
+  --bg-card: #211e2a;
+  /* Header oscuro, pero elegante */
+  --bg-header: linear-gradient(90deg, #232029 0%, #342a40 100%);
+  /* Texto: blanco suave para que no canse */
+  --color-text: #f2f2f6;
+  --color-accent: #ffb976;
+  --shadow: 0 2px 16px #1c0f3d88;
+}
+
+/* Asegura que todos los textos usan la variable */
+body, h1, h2, h3, h4, h5, h6, a, p, span, li, button, .btn, .receta-card {
+  color: var(--color-text);
+  transition: background 0.4s, color 0.4s;
+}
+
+/* Aplica el fondo oscuro a las cards de recetas */
+.recetas-grid, .container, main, .receta-card {
+  background: var(--bg-card);
+  color: var(--color-text);
+  transition: background 0.4s, color 0.4s;
+}
+body.dark {
+  --tag-orange: #ffb976;
+  --tag-green:  #78ffb9;
+  --tag-blue:   #7ac2ff;
+  --tag-pink:   #ff82c6;
+  --tag-bg:     #231e2a;
+  --tag-bg-solid: #3a2c40;
+}
+.color-tag {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 14px;
+  font-weight: bold;
+  font-size: 1em;
+  background: var(--tag-bg-solid);
+  box-shadow: 0 1px 6px #0005;
+  border: 2px solid transparent;
+  margin: 2px 0;
+  transition: background 0.3s, color 0.3s, border 0.3s;
+}
+
+/* Variantes de colores para el texto */
+body.dark .tag-orange { color: var(--tag-orange); border-color: var(--tag-orange);}
+body.dark .tag-green  { color: var(--tag-green);  border-color: var(--tag-green);}
+body.dark .tag-blue   { color: var(--tag-blue);   border-color: var(--tag-blue);}
+body.dark .tag-pink   { color: var(--tag-pink);   border-color: var(--tag-pink);}
+body {
+  font-family: 'Roboto', Arial, sans-serif;
+  font-size: 16px;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Roboto', Arial, sans-serif;
+  font-weight: 700;
+}
+h1 { font-size: 2.2em; }
+h2 { font-size: 1.7em; }
+h3 { font-size: 1.3em; }
+button, .btn, #nav-menu a, #favoritos-btn, #config-btn {
+  border-radius: 22px;
+  box-shadow: 0 2px 10px #0002;
+  font-family: 'Roboto', Arial, sans-serif;
+  font-size: 1em;
+  padding: 8px 18px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  background: #ffb976;
+  color: #222;
+}
+button:hover, .btn:hover, #nav-menu a:hover {
+  background: #ff82c6;
+  color: #fff;
+  box-shadow: 0 4px 18px #ffb97644;
+}
+/* --- PORTADA RESPONSIVE Y ANIMADA --- */
+.portada {
+  min-height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #fffbe6 0%, #ffe5ec 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 9999;
+  animation: portadaFadeIn 1.1s cubic-bezier(.25,1,.30,1);
+}
+
+@keyframes portadaFadeIn {
+  from { opacity: 0; transform: translateY(30px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+.portada-contenido {
+  text-align: center;
+  background: rgba(255,255,255,0.92);
+  padding: 32px 18vw 25px 18vw;
+  border-radius: 30px;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.11);
+  animation: portadaZoomIn 0.7s cubic-bezier(.66,1.5,.18,1.01);
+}
+
+@keyframes portadaZoomIn {
+  from { opacity: 0.5; transform: scale(.92);}
+  to { opacity: 1; transform: scale(1);}
+}
+
+.portada-titulo {
+  font-size: 2.4em;
+  color: #c65353;
+  margin-bottom: 0.4em;
+  text-shadow: 1px 1px #fff8;
+  letter-spacing: 2px;
+  transition: color 0.4s;
+}
+
+.portada-subtitulo {
+  font-size: 1em;
+  color: #4CAF50;
+  margin-bottom: 1.5em;
+  letter-spacing: 1px;
+}
+
+/* Botón portada */
+.portada-btn {
+  font-size: 1.05em;
+  padding: 13px 30px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(90deg, #ffb976, #ffbeee);
+  color: #333;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 18px rgba(255, 186, 120, 0.13);
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+  outline: none;
+}
+.portada-btn:hover, .portada-btn:focus {
+  background: linear-gradient(90deg, #ffc886, #ffd2f7);
+  transform: scale(1.08);
+  box-shadow: 0 6px 22px #ffbeee44;
+}
+
+/* Mensaje de bienvenida flotante */
+.bienvenida-mensaje {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4CAF50;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 18px;
+  font-size: 1.03em;
+  font-weight: bold;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.bienvenida-mensaje.mostrar {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.portada.oculto {
+  display: none !important;
+}
+
+/* --- BOTONES E ÍCONOS APP GENERALES --- */
+.btn, button, .receta-actions button {
+  font-size: 1em;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 9px;
+  margin: 4px 2px;
+  font-family: inherit;
+  transition: 
+    background 0.3s,
+    color 0.2s,
+    box-shadow 0.25s,
+    transform 0.18s;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 2px 8px #ffeadf22;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.btn-primary, button.btn-primary {
+  background: linear-gradient(90deg, #ffb976 60%, #ffbeee 100%);
+  color: #333;
+}
+.btn-primary:hover, .btn-primary:focus {
+  background: linear-gradient(90deg,#ffd9a3 0%,#ffd2f7 100%);
+  color: #c65353;
+  transform: translateY(-2px) scale(1.07);
+}
+
+.btn-danger, button.btn-danger {
+  background: linear-gradient(90deg, #f44336 80%, #ffbeee 100%);
+  color: #fff;
+}
+.btn-danger:hover, .btn-danger:focus {
+  background: linear-gradient(90deg, #ff7a69 0%, #ffe5ec 100%);
+  color: #c65353;
+  transform: translateY(-2px) scale(1.07);
+}
+
+.btn i, button i, .receta-actions i {
+  font-size: 1.1em !important;
+  margin-right: 0.25em;
+}
+
+.receta-actions .btn, .receta-actions button {
+  min-width: 46px;
+  min-height: 42px;
+  font-size: 0.98em;
+}
+
+.receta-actions button[data-favorito="true"], .btn-danger[data-favorito="true"] {
+  background: #f44336;
+  color: #fff;
+}
+.receta-actions button[data-favorito="true"]:hover {
+  background: #ff7a69;
+  color: #fff;
+}
+
+/* --- RESPONSIVE ADAPTADO PARA CELULAR Y LAPTOP --- */
+@media (max-width: 900px) {
+  .portada-contenido {
+    padding: 32px 8vw 24px 8vw;
+  }
+}
+@media (max-width: 700px) {
+  .portada-contenido {
+    padding: 28px 3vw 20px 3vw;
+  }
+  .portada-titulo {
+    font-size: 2em;
+  }
+  .portada-btn { font-size: 1em; padding: 12px 20vw;}
+  .bienvenida-mensaje { font-size: 0.98em; }
+}
+
+@media (max-width: 480px) {
+  .portada-contenido {
+    padding: 22px 2vw 16px 2vw;
+    border-radius: 15px;
+  }
+  .portada-titulo {
+    font-size: 1.28em;
+  }
+  .portada-btn { font-size: 0.97em; padding: 11px 14vw;}
+  .bienvenida-mensaje { padding: 11px 6vw; }
+  .btn, button, .receta-actions button {
+    font-size: 0.98em;
+    padding: 8px 11vw;
+    min-width: 80px;
+    min-height: 34px;
+    border-radius: 7px;
+  }
+}
+
+@media (max-width: 400px) {
+  .portada-titulo { font-size: 1.05em; }
+  .portada-contenido { padding: 14px 1vw 10px 1vw;}
+}
+/* PORTADA BIENVENIDA */
+.portada {
+  min-height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #fffbe6 0%, #ffe5ec 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 9999;
+}
+
+.portada-contenido {
+  text-align: center;
+  background: rgba(255,255,255,0.9);
+  padding: 40px 32px 28px 32px;
+  border-radius: 30px;
+  box-shadow: 0 6px 36px rgba(0,0,0,0.11);
+}
+
+.portada-titulo {
+  font-size: 2.7em;
+  color: #c65353;
+  margin-bottom: 0.4em;
+  text-shadow: 1px 1px #fff8;
+}
+
+.portada-subtitulo {
+  font-size: 1.1em;
+  color: #4CAF50;
+  margin-bottom: 1.8em;
+}
+
+.portada-btn {
+  font-size: 1.1em;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(90deg, #ffb976, #ffbeee);
+  color: #333;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 18px rgba(255, 186, 120, 0.13);
+  transition: background 0.3s, transform 0.2s;
+}
+.portada-btn:hover {
+  background: linear-gradient(90deg, #ffc886, #ffd2f7);
+  transform: scale(1.05);
+}
+
+/* Mensaje de bienvenida flotante */
+.bienvenida-mensaje {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4CAF50;
+  color: #fff;
+  padding: 12px 34px;
+  border-radius: 18px;
+  font-size: 1.15em;
+  font-weight: bold;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.bienvenida-mensaje.mostrar {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Ocultar portada */
+.portada.oculto {
+  display: none !important;
+}
+/* Botón de portada más grande y animado */
+.portada-btn {
+  font-size: 1.5em;
+  padding: 18px 48px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #ffd6e0 0%, #b8e0d2 100%);
+  color: #333;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 24px #ffd6e099;
+  transition: background 0.4s, transform 0.21s, box-shadow 0.21s;
+  outline: none;
+  border: none;
+  animation: botonEntrada 1.2s cubic-bezier(.25,1,.30,1);
+}
+
+.portada-btn:hover,
+.portada-btn:focus {
+  background: linear-gradient(90deg, #b8e0d2 0%, #ffd6e0 100%);
+  transform: scale(1.08) rotate(-2deg);
+  box-shadow: 0 12px 32px #b8e0d299;
+}
+
+@keyframes botonEntrada {
+  0% { opacity: 0; transform: scale(0.7); }
+  70% { opacity: 1; transform: scale(1.08);}
+  100% { opacity: 1; transform: scale(1);}
+}
+
+/* Animación en el contenido de la portada */
+.portada-contenido {
+  animation: portadaZoomIn 1s cubic-bezier(.66,1.5,.18,1.01);
+}
+
+@keyframes portadaZoomIn {
+  from { opacity: 0.5; transform: scale(.88);}
+  to { opacity: 1; transform: scale(1);}
+}
+/* Fondo difuso VERDE para la portada */
+.portada {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100vw; height: 100vh;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.portada-bg {
+  position: absolute;
+  inset: 0;
+  width: 100vw; height: 100vh;
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 45%, #d3ffe7 0%, #91fac6 100%);
+  opacity: 1;
+}
+
+/* Bloque central más ancho y alto */
+.portada-contenido {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(130deg, #fffbe6 77%, #b4ebc6 100%);
+  padding: 58px 48px 38px 48px;
+  border-radius: 38px;
+  box-shadow: 0 10px 58px #23c26255, 0 7px 28px #cffdddbe;
+  min-width: 350px;
+  max-width: 550px;
+  width: 96vw;
+  height: auto;
+  max-height: 86vh;
+  min-height: 430px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.portada-titulo {
+  font-size: 2.7em;
+  color: #41a95f;
+  margin-bottom: 0.5em;
+  text-shadow: 2px 2px 7px #fff8;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  line-height: 1.1;
+  padding-bottom: 8px;
+}
+
+.portada-subtitulo {
+  font-size: 1.18em;
+  color: #269959;
+  margin-bottom: 1.25em;
+  text-align: center;
+  letter-spacing: .3px;
+}
+
+.portada-btn {
+  font-size: 1.17em;
+  padding: 14px 55px;
+  border: none;
+  border-radius: 22px;
+  background: linear-gradient(90deg, #91fac6 40%, #f0fcde 100%);
+  color: #216d3d;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 18px #41a95f55;
+  transition: background 0.3s, transform 0.18s, box-shadow 0.3s;
+}
+.portada-btn:hover {
+  background: linear-gradient(90deg, #30cc8b 0%, #b1fadf 100%);
+  transform: scale(1.05);
+}
+
+/* El mensaje flotante */
+.bienvenida-mensaje {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #23c262;
+  color: #fff;
+  padding: 15px 35px;
+  border-radius: 18px;
+  font-size: 1.09em;
+  font-weight: bold;
+  box-shadow: 0 2px 16px #23c26244;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+  z-index: 5;
+}
+.bienvenida-mensaje.mostrar {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Responsive para celular/tablet */
+@media (max-width: 800px) {
+  .portada-contenido {
+    padding: 30px 8vw 21px 8vw;
+    min-width: 0;
+    max-width: 96vw;
+    min-height: 290px;
+    border-radius: 21px;
+  }
+  .portada-titulo { font-size: 2.1em;}
+  .portada-btn { font-size: 1.07em; padding: 12px 18vw;}
+}
+@media (max-width: 480px) {
+  .portada-contenido {
+    padding: 17px 2vw 12px 2vw;
+    border-radius: 15px;
+    min-height: 180px;
+  }
+  .portada-titulo { font-size: 1.27em;}
+  .portada-btn { font-size: 0.97em; padding: 10px 10vw;}
+}
+#nav-menu a.active {
+  background: linear-gradient(90deg, #b8ffe2 80%, #fffbe6 100%);
+  color: #218f6c;
+  border-width: 4px;
+  font-weight: bold;
+  box-shadow:
+    0 0 0 5px #41f4af99,
+    0 6px 32px #b8ffe233,
+    0 1px 10px #ffd60022;
+  transform: scale(1.09);
+  z-index:2;
+  position:relative;
+  outline: none;
+  text-shadow: 0 0 13px #fff5, 0 1px 8px #23ae8d88;
+  /* puedes sumar efecto blur o animación si gustas */
+}
+/* CSS: Transición genérica de opacidad */
+.app-seccion {
+  opacity: 1;
+  transition: opacity 0.4s;
+}
+
+.app-seccion.oculto {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+.boton-app {
+  background: linear-gradient(92deg, #3bcc80 50%, #198e51 100%);
+  color: #fff;
+  border: none;
+  border-radius: 19px;
+  padding: 13px 29px;
+  font-size: 1.1em;
+  font-weight: bold;
+  box-shadow: 0 2px 16px #3bcc8077;
+  transition: box-shadow 0.15s, transform 0.13s;
+}
+
+.boton-app:active {
+  box-shadow: 0 1px 5px #1b634d44;
+  transform: scale(0.96);
+}
+.boton-app:hover { background:#47e6a6; }
+/* Tarjeta base para recetas */
+.carpeta-receta {
+  border-radius: 18px;
+  margin: 13px 8px;
+  padding: 18px 19px;
+  min-width: 170px;
+  font-weight: 500;
+  font-size: 1.03em;
+  box-shadow: 0 6px 32px #0dceaa19, 0 1px 5px #03efd820;
+  backdrop-filter: blur(7px) brightness(1.12);
+  -webkit-backdrop-filter: blur(7px) brightness(1.12);
+  background: var(--receta-bg);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.14s, scale 0.19s;
+  outline: none;
+}
+.carpeta-receta:active {
+  box-shadow: 0 3px 12px #12c39f33;
+  scale: 0.98;
+}
+
+/* Ejemplos de colores vibrantes/translúcidos usando rgba o hsla + glass */
+.carpeta-receta.herbal {
+  --receta-bg: linear-gradient(120deg, rgba(42,202,112,0.78), rgba(0,190,94,0.42));
+}
+.carpeta-receta.frutas {
+  --receta-bg: linear-gradient(120deg, rgba(255,153,51,0.76), rgba(255,87,34,0.43));
+}
+.carpeta-receta.piel {
+  --receta-bg: linear-gradient(120deg, rgba(159,53,245,0.7), rgba(66,133,244,0.31));
+}
+.carpeta-receta.tisana {
+  --receta-bg: linear-gradient(120deg, rgba(255,200,7,0.74), rgba(255,247,168,0.37));
+}
+.carpeta-receta.cuñumbuque {
+  --receta-bg: linear-gradient(120deg, rgba(34,174,233,0.64), rgba(22,221,208,0.48));
+}
+.carpeta-receta.otro {
+  --receta-bg: linear-gradient(120deg, rgba(244,67,54,0.69), rgba(255,97,133,0.32));
+}
+/* ===========================
+   Estilos mejorados para Detalle de Receta (modal)
+   Pega este bloque AL FINAL de styles.css para que sobrescriba el fondo verde.
+   =========================== */
+
+/* Variables locales para el modal de detalle */
+#modal-receta .modal-content {
+  --fondo1: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(250,255,250,0.9) 100%);
+  --accent: #43c59e;
+  --accent-2: #60e3a3;
+  --muted: #4b5b52;
+  --card-bg: rgba(255,255,255,0.86);
+  --glass: rgba(255,255,255,0.6);
+  background: var(--fondo1);
+  color: #123e2a;
+  border-radius: 18px;
+  padding: 20px;
+  border: 1px solid rgba(34,187,136,0.12);
+  box-shadow: 0 18px 60px rgba(16,64,48,0.12), inset 0 1px 0 rgba(255,255,255,0.6);
+  backdrop-filter: blur(6px) saturate(1.06);
+  transition: transform .22s ease, box-shadow .22s ease;
+  max-width: 1100px;
+}
+
+/* Layout: header (imagen + info) */
+#detalle-receta .detalle-header {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 22px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+/* Imagen principal con efecto */
+#detalle-receta .detalle-img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(8,50,30,0.12);
+  border: 4px solid rgba(255,255,255,0.7);
+  transition: transform .25s ease, box-shadow .25s ease;
+  transform-origin: center;
+}
+#detalle-receta .detalle-img:hover {
+  transform: scale(1.025) rotate(-0.4deg);
+}
+
+/* Info al lado de la imagen */
+#detalle-receta .detalle-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#detalle-receta h2 {
+  font-size: 1.9rem;
+  margin: 0;
+  color: #0f3e2c;
+  letter-spacing: -0.2px;
+  line-height: 1.08;
+  font-weight: 800;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+}
+#detalle-receta .category {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 6px 18px rgba(96,227,163,0.14);
+}
+
+/* Acción (botones) */
+#detalle-receta .receta-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#detalle-receta .receta-actions .btn {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(12,85,61,0.06);
+}
+#detalle-receta .receta-actions .btn-primary {
+  background: linear-gradient(90deg,#ffd6e0 0%, #b8e0d2 100%);
+  color: #2b2b2b;
+  border: none;
+}
+#detalle-receta .receta-actions .btn-danger {
+  background: linear-gradient(90deg,#ff7a69 0%, #ffe6ec 100%);
+  color: #8f1f2b;
+  border: none;
+}
+
+/* Secciones principales: estilo tipo tarjeta */
+#detalle-receta .detalle-section {
+  margin-bottom: 18px;
+  padding: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,255,250,0.96));
+  border-radius: 12px;
+  border: 1px solid rgba(16,80,56,0.04);
+  box-shadow: 0 8px 18px rgba(11,45,33,0.04);
+}
+#detalle-receta .detalle-section h3 {
+  color: #1f6b4f;
+  margin: 0 0 10px 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  display: inline-block;
+  padding-bottom: 6px;
+  border-bottom: 3px solid rgba(96,227,163,0.12);
+}
+
+/* Ingredientes: lista con iconos */
+#detalle-receta .detalle-section ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+#detalle-receta .detalle-section ul li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 8px;
+  color: #254c3b;
+  line-height: 1.45;
+}
+#detalle-receta .detalle-section ul li:before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-weight: 900;
+  transform: translateY(-2px);
+  font-size: 1.2rem;
+}
+
+/* Cronograma: barra más presentable */
+#detalle-receta .cronograma {
+  display: block;
+  padding: 14px;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#fffaf0,#fffbe6);
+  border: 1px solid rgba(255,198,120,0.12);
+}
+.dias-container .dia {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: #fff;
+  border: 2px solid rgba(16,80,56,0.06);
+  box-shadow: 0 6px 18px rgba(255, 186, 120, 0.06);
+  transition: transform .18s ease, background .18s ease;
+  font-weight: 800;
+}
+.dias-container .dia.used {
+  background: linear-gradient(90deg,#ffb976,#ffbe88);
+  color: #fff;
+  border-color: rgba(255,151,46,0.9);
+  box-shadow: 0 6px 22px rgba(255,151,46,0.12);
+}
+
+/* Comentarios: tarjeta especial */
+.comentarios-section {
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient(180deg,#f7f8ff,#fff);
+  border: 1px solid rgba(106,80,184,0.06);
+}
+.comentario {
+  background: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  border-left: 4px solid rgba(96,144,255,0.12);
+}
+
+/* Detalle responsive: en pantallas pequeñas apilar */
+@media (max-width: 880px) {
+  #detalle-receta .detalle-header {
+    grid-template-columns: 1fr;
+  }
+  #detalle-receta .detalle-img {
+    height: 260px;
+  }
+  #detalle-receta .detalle-info {
+    margin-top: 6px;
+  }
+}
+
+/* Pequeños toques: título más elegante */
+#detalle-receta h2 small {
+  display:block;
+  font-size:0.86rem;
+  color: #3a6b56;
+  font-weight:600;
+  margin-top:6px;
+}
+
+/* Botón de fullscreen más discreto */
+#detalle-receta #fullscreen-btn {
+  background: linear-gradient(90deg,#43c59e,#60e3a3);
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(36,172,128,0.14);
+}
+
+/* Asegurar contraste para texto en modal */
+#modal-receta .modal-content, #detalle-receta {
+  color-scheme: light;
+  color: #123e2a;
+}
+
+/* Optional: animación de entrada del modal (pulso ligero) */
+#modal-receta.abierto .modal-content {
+  transform: translateY(-6px) scale(1.002);
+}
+/* ============================
+   Cronograma: Colores por día
+   Pegar al final de styles.css
+   ============================ */
+
+/* Marco destacado para el cronograma */
+.cronograma {
+  position: relative;
+  padding: 20px;
+  border-radius: 14px;
+  /* Border con gradiente */
+  border: 4px solid transparent;
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.90), rgba(250,255,250,0.94)),
+    linear-gradient(90deg, #ffd6e0 0%, #b8e0d2 100%);
+  box-shadow: 0 10px 40px rgba(16,64,48,0.06);
+}
+
+/* Contenedor más evidente */
+.cronograma h3 { margin-top: 0; }
+
+/* Paleta de 10 colores (se repite si hay más días) */
+/* Base de .dia: compacto, con transición y border por defecto */
+.dias-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.dias-container .dia {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  cursor: pointer;
+  background: #fff;
+  color: #2f4a3a;
+  border: 2px solid rgba(0,0,0,0.06);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .12s ease;
+  position: relative;
+  user-select: none;
+  outline: none;
+}
+
+/* Focus y hover accesible */
+.dias-container .dia:focus,
+.dias-container .dia:hover {
+  transform: translateY(-6px) scale(1.06);
+  box-shadow: 0 14px 30px rgba(12, 85, 61, 0.12);
+  z-index: 3;
+}
+
+/* Checkmark corner cuando está usado */
+.dias-container .dia.used::after {
+  content: "✓";
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.98);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.12);
+  font-weight: 800;
+}
+
+/* Variantes por índice (10 colores) */
+/* 1 */
+.dias-container .dia:nth-child(10n+1) {
+  border-color: #FFB6C1;
+  box-shadow: 0 4px 12px rgba(255,182,193,0.08);
+}
+.dias-container .dia:nth-child(10n+1).used {
+  background: linear-gradient(90deg,#ff9aa2,#ff6b81);
+  color: #fff;
+  border-color: #ff6b81;
+  box-shadow: 0 8px 26px rgba(255,107,129,0.22);
+}
+/* 2 */
+.dias-container .dia:nth-child(10n+2) {
+  border-color: #FFD59E;
+  box-shadow: 0 4px 12px rgba(255,213,158,0.08);
+}
+.dias-container .dia:nth-child(10n+2).used {
+  background: linear-gradient(90deg,#ffd59e,#ffb347);
+  color: #2b2b2b;
+  border-color: #ffb347;
+  box-shadow: 0 8px 26px rgba(255,179,71,0.16);
+}
+/* 3 */
+.dias-container .dia:nth-child(10n+3) {
+  border-color: #C6F6D5;
+  box-shadow: 0 4px 12px rgba(198,246,213,0.06);
+}
+.dias-container .dia:nth-child(10n+3).used {
+  background: linear-gradient(90deg,#60e3a3,#43c59e);
+  color: #042916;
+  border-color: #2fa47f;
+  box-shadow: 0 8px 26px rgba(34,187,136,0.18);
+}
+/* 4 */
+.dias-container .dia:nth-child(10n+4) {
+  border-color: #B6E0FF;
+  box-shadow: 0 4px 12px rgba(182,224,255,0.07);
+}
+.dias-container .dia:nth-child(10n+4).used {
+  background: linear-gradient(90deg,#7fc6ff,#4aa3ff);
+  color: #032f4c;
+  border-color: #2f90ff;
+  box-shadow: 0 8px 26px rgba(74,163,255,0.14);
+}
+/* 5 */
+.dias-container .dia:nth-child(10n+5) {
+  border-color: #E7C6FF;
+  box-shadow: 0 4px 12px rgba(231,198,255,0.06);
+}
+.dias-container .dia:nth-child(10n+5).used {
+  background: linear-gradient(90deg,#b58bff,#8e44ad);
+  color: #fff;
+  border-color: #7a35a8;
+  box-shadow: 0 8px 26px rgba(142,68,173,0.16);
+}
+/* 6 */
+.dias-container .dia:nth-child(10n+6) {
+  border-color: #FFE6EC;
+  box-shadow: 0 4px 12px rgba(255,230,236,0.06);
+}
+.dias-container .dia:nth-child(10n+6).used {
+  background: linear-gradient(90deg,#ff9fc2,#ff6fa1);
+  color: #3a0a22;
+  border-color: #ff6fa1;
+  box-shadow: 0 8px 26px rgba(255,111,161,0.12);
+}
+/* 7 */
+.dias-container .dia:nth-child(10n+7) {
+  border-color: #FFF1BD;
+  box-shadow: 0 4px 12px rgba(255,241,189,0.06);
+}
+.dias-container .dia:nth-child(10n+7).used {
+  background: linear-gradient(90deg,#ffe082,#ffb74d);
+  color: #2b1700;
+  border-color: #ffb74d;
+  box-shadow: 0 8px 26px rgba(255,183,77,0.12);
+}
+/* 8 */
+.dias-container .dia:nth-child(10n+8) {
+  border-color: #D6F5FF;
+  box-shadow: 0 4px 12px rgba(214,245,255,0.06);
+}
+.dias-container .dia:nth-child(10n+8).used {
+  background: linear-gradient(90deg,#a7f0ff,#58d1f0);
+  color: #01303a;
+  border-color: #58d1f0;
+  box-shadow: 0 8px 26px rgba(88,209,240,0.12);
+}
+/* 9 */
+.dias-container .dia:nth-child(10n+9) {
+  border-color: #E8FFD6;
+  box-shadow: 0 4px 12px rgba(232,255,214,0.06);
+}
+.dias-container .dia:nth-child(10n+9).used {
+  background: linear-gradient(90deg,#b8f7a8,#66e05a);
+  color: #072607;
+  border-color: #66e05a;
+  box-shadow: 0 8px 26px rgba(102,224,90,0.14);
+}
+/* 10 */
+.dias-container .dia:nth-child(10n+10) {
+  border-color: #F3E6FF;
+  box-shadow: 0 4px 12px rgba(243,230,255,0.06);
+}
+.dias-container .dia:nth-child(10n+10).used {
+  background: linear-gradient(90deg,#cfa8ff,#a978ff);
+  color: #fff;
+  border-color: #a978ff;
+  box-shadow: 0 8px 26px rgba(169,120,255,0.14);
+}
+
+/* Texto del número dentro del dia: ligeramente mayor cuando usado */
+.dias-container .dia {
+  font-size: 1.05rem;
+}
+.dias-container .dia.used {
+  transform: translateY(-6px) scale(1.08);
+}
+
+/* Separador visual con marco alrededor del conjunto de dias */
+.dias-container-wrapper {
+  padding: 10px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,250,0.95));
+  border: 1px solid rgba(0,0,0,0.03);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+/* Si la estructura HTML no tiene wrapper, aplicamos padding al contenedor cronograma */
+.cronograma .dias-container {
+  padding: 8px;
+}
+
+/* Focus visible (mejor accesibilidad) */
+.dias-container .dia:focus {
+  outline: 3px solid rgba(66,163,144,0.18);
+  outline-offset: 3px;
+}
+
+/* Small screens: ajustar tamaño */
+@media (max-width: 480px) {
+  .dias-container .dia { width: 40px; height: 40px; font-size: 0.98rem; }
+  #detalle-receta .detalle-img { height: 220px; }
+}
+/* DARK MODE: Reglas estrictas para modo oscuro
+   Pega esto AL FINAL de styles.css
+   Activa con <body class="dark-theme"> (ya lo usas) */
+
+:root {
+  --dm-bg: #0b0d10;            /* fondo principal */
+  --dm-surface: #0f1416;       /* cards / surfaces */
+  --dm-card: #121417;          /* card background */
+  --dm-muted: #99a1a3;         /* textos secundarios */
+  --dm-text: #e7eef0;          /* texto principal */
+  --dm-border: #202628;        /* bordes */
+  --dm-accent: #4cd2a8;        /* acento - verde pálido */
+  --dm-accent-2: #2fb48f;      /* acento 2 */
+  --dm-warn: #ff9b6b;          /* advertencias */
+  --dm-shadow: rgba(0,0,0,0.7); /* sombras profundas */
+  --dm-glass: rgba(255,255,255,0.02);
+}
+
+/* Aplicación del tema oscuro cuando body tiene la clase */
+body.dark-theme {
+  background: var(--dm-bg) !important;
+  color: var(--dm-text) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Preferir variables del tema oscuro en elementos claves */
+body.dark-theme,
+body.dark-theme h1, body.dark-theme h2, body.dark-theme h3,
+body.dark-theme h4, body.dark-theme h5, body.dark-theme p, body.dark-theme span,
+body.dark-theme a, body.dark-theme li {
+  color: var(--dm-text) !important;
+}
+
+/* Header / nav */
+body.dark-theme header {
+  background: linear-gradient(90deg, #071014 0%, #081318 100%) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+}
+body.dark-theme #nav-menu a,
+body.dark-theme #nav-menu a:visited {
+  background: transparent !important;
+  color: var(--dm-muted) !important;
+  border-color: transparent !important;
+}
+body.dark-theme #nav-menu a.active,
+body.dark-theme #nav-menu a:hover {
+  background: linear-gradient(90deg, rgba(76,210,168,0.06), rgba(76,210,168,0.02)) !important;
+  color: var(--dm-accent) !important;
+  box-shadow: 0 8px 22px rgba(47,180,143,0.06);
+  border-color: rgba(47,180,143,0.08) !important;
+}
+
+/* Portada (overlay más oscuro) */
+body.dark-theme .portada {
+  background: radial-gradient(ellipse at 50% 40%, #081318 0%, #071014 100%) !important;
+}
+body.dark-theme .portada-contenido {
+  background: linear-gradient(180deg, rgba(10,14,12,0.62), rgba(8,12,10,0.6));
+  color: var(--dm-text);
+  box-shadow: 0 18px 60px rgba(0,0,0,0.7);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Cards recetas */
+body.dark-theme .receta-card {
+  background: linear-gradient(180deg, rgba(18,20,23,0.76), rgba(14,16,18,0.78)) !important;
+  border: 1px solid var(--dm-border) !important;
+  color: var(--dm-text) !important;
+  box-shadow: 0 12px 30px var(--dm-shadow);
+}
+body.dark-theme .receta-card .receta-img {
+  filter: contrast(0.92) saturate(0.95) brightness(0.9);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Modal (detalle receta y modales en general) */
+body.dark-theme .modal {
+  background: rgba(2,6,8,0.72) !important;
+}
+body.dark-theme .modal-content {
+  background: linear-gradient(180deg, rgba(14,16,17,0.92), rgba(11,13,15,0.94)) !important;
+  color: var(--dm-text);
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.75);
+}
+body.dark-theme .modal-content h2,
+body.dark-theme .modal-content h3 {
+  color: var(--dm-text);
+}
+body.dark-theme .close { color: var(--dm-muted); }
+
+/* Detalle de receta: tarjetas internas */
+body.dark-theme #detalle-receta .detalle-section,
+body.dark-theme #detalle-receta .cronograma,
+body.dark-theme #detalle-receta .comentarios-section,
+body.dark-theme .favorito-item {
+  background: linear-gradient(180deg, rgba(18,20,22,0.62), rgba(12,14,16,0.7));
+  border: 1px solid rgba(255,255,255,0.03);
+  color: var(--dm-text);
+  box-shadow: 0 8px 26px rgba(0,0,0,0.6);
+}
+
+/* Titles & subtitles */
+body.dark-theme .receta-title,
+body.dark-theme #detalle-receta h2,
+body.dark-theme .detalle-section h3 {
+  color: var(--dm-text);
+  text-shadow: 0 1px 0 rgba(0,0,0,0.6);
+}
+
+/* Cronograma - contenedor oscuro + marco resaltado */
+body.dark-theme .cronograma {
+  border-radius: 14px;
+  border: 2px solid rgba(47,180,143,0.07);
+  background: linear-gradient(180deg, rgba(7,11,10,0.6), rgba(9,13,12,0.55));
+  box-shadow: 0 12px 36px rgba(0,0,0,0.7);
+}
+
+/* Dias: fondo oscuro por defecto y paletas usadas en modo oscuro */
+.dias-container .dia {
+  background: rgba(255,255,255,0.02) !important;
+  color: var(--dm-muted) !important;
+  border: 2px solid rgba(255,255,255,0.04) !important;
+  box-shadow: none;
+}
+body.dark-theme .dias-container .dia:focus,
+body.dark-theme .dias-container .dia:hover {
+  transform: translateY(-6px) scale(1.04);
+}
+
+/* Paletas para dias en dark mode: versiones más profundas y contrastadas */
+/* 1 */
+body.dark-theme .dias-container .dia:nth-child(10n+1).used {
+  background: linear-gradient(90deg,#9e2a2b 0%, #c65353 100%);
+  color: #fff;
+  box-shadow: 0 8px 26px rgba(158,42,43,0.26);
+  border-color: rgba(198,83,83,0.18);
+}
+/* 2 */
+body.dark-theme .dias-container .dia:nth-child(10n+2).used {
+  background: linear-gradient(90deg,#bfa600 0%, #ffd600 100%);
+  color: #1a1200;
+  box-shadow: 0 8px 26px rgba(191,166,0,0.18);
+  border-color: rgba(255,214,0,0.12);
+}
+/* 3 */
+body.dark-theme .dias-container .dia:nth-child(10n+3).used {
+  background: linear-gradient(90deg,#22bb88 0%, #43c59e 100%);
+  color: #071a14;
+  box-shadow: 0 8px 26px rgba(34,187,136,0.18);
+  border-color: rgba(34,187,136,0.14);
+}
+/* 4 */
+body.dark-theme .dias-container .dia:nth-child(10n+4).used {
+  background: linear-gradient(90deg,#2f90ff 0%, #7fc6ff 100%);
+  color: #001229;
+  box-shadow: 0 8px 26px rgba(47,144,255,0.14);
+  border-color: rgba(47,144,255,0.12);
+}
+/* 5 */
+body.dark-theme .dias-container .dia:nth-child(10n+5).used {
+  background: linear-gradient(90deg,#6f3aa8 0%, #a878ff 100%);
+  color: #fff;
+  box-shadow: 0 8px 26px rgba(106,58,168,0.14);
+  border-color: rgba(167,120,255,0.12);
+}
+/* 6 */
+body.dark-theme .dias-container .dia:nth-child(10n+6).used {
+  background: linear-gradient(90deg,#ff6fa1 0%, #ff9fc2 100%);
+  color: #2b0a17;
+  box-shadow: 0 8px 26px rgba(255,111,161,0.12);
+  border-color: rgba(255,111,161,0.12);
+}
+/* 7 */
+body.dark-theme .dias-container .dia:nth-child(10n+7).used {
+  background: linear-gradient(90deg,#ffb74d 0%, #ffe082 100%);
+  color: #2b1700;
+  box-shadow: 0 8px 26px rgba(255,183,77,0.12);
+  border-color: rgba(255,183,77,0.08);
+}
+/* 8 */
+body.dark-theme .dias-container .dia:nth-child(10n+8).used {
+  background: linear-gradient(90deg,#58d1f0 0%, #a7f0ff 100%);
+  color: #031a1e;
+  box-shadow: 0 8px 26px rgba(88,209,240,0.12);
+  border-color: rgba(88,209,240,0.10);
+}
+/* 9 */
+body.dark-theme .dias-container .dia:nth-child(10n+9).used {
+  background: linear-gradient(90deg,#66e05a 0%, #b8f7a8 100%);
+  color: #052207;
+  box-shadow: 0 8px 26px rgba(102,224,90,0.14);
+  border-color: rgba(102,224,90,0.10);
+}
+/* 10 */
+body.dark-theme .dias-container .dia:nth-child(10n+10).used {
+  background: linear-gradient(90deg,#a978ff 0%, #cfa8ff 100%);
+  color: #fff;
+  box-shadow: 0 8px 26px rgba(169,120,255,0.14);
+  border-color: rgba(169,120,255,0.10);
+}
+
+/* Buttons (primary / danger) in dark */
+body.dark-theme .btn-primary {
+  background: linear-gradient(90deg,#2f90ff,#1f6bcc) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 30px rgba(31,107,204,0.18);
+}
+body.dark-theme .btn-danger {
+  background: linear-gradient(90deg,#ff6b6b,#ff9b6b) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 30px rgba(255,107,107,0.14);
+}
+
+/* Inputs & selects */
+body.dark-theme input, body.dark-theme select, body.dark-theme textarea {
+  background: #0c1112 !important;
+  color: var(--dm-text) !important;
+  border: 1px solid rgba(255,255,255,0.04) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+/* Toast */
+body.dark-theme .toast {
+  background: linear-gradient(90deg,#2f90ff,#2fb48f) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+/* Favoritos list & modal favoritos */
+body.dark-theme .favorito-item {
+  background: linear-gradient(180deg, rgba(14,16,17,0.6), rgba(10,12,13,0.7));
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Diccionario modal */
+body.dark-theme #modal-diccionario .modal-content {
+  background: linear-gradient(180deg, rgba(11,13,14,0.92), rgba(8,10,11,0.94));
+  color: var(--dm-text);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Ensure strong contrast for comment boxes and small text */
+body.dark-theme .comentario, body.dark-theme .nuevo-comentario {
+  background: linear-gradient(180deg, rgba(14,16,17,0.6), rgba(12,14,15,0.6));
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* small utility: invert light shadows to dark glow */
+body.dark-theme .receta-card:hover { box-shadow: 0 18px 60px rgba(0,0,0,0.78); }
+
+/* Accessibility: ensure links and interactive have visible focus ring */
+body.dark-theme a:focus, body.dark-theme button:focus, body.dark-theme .dia:focus {
+  outline: 2px solid rgba(76,210,168,0.18);
+  outline-offset: 3px;
+}
+
+/* Final safety: ensure background-color fallback for elements that used variables from earlier CSS */
+body.dark-theme .container, body.dark-theme main, body.dark-theme .recetas-grid {
+  background: transparent;
+}
+
+/* End dark-mode */
+/* ==========================
+   Parche: Correcciones modo oscuro
+   - Evita texto/elementos negros planos
+   - Cronograma: colores oscuros y saturados (no negros)
+   - Restaura color en recetas, usuario y otras secciones
+   Pegar AL FINAL de styles.css
+   ========================== */
+
+/* Reasegurar color de texto principal en dark theme */
+body.dark-theme,
+body.dark-theme * {
+  color: inherit;
+}
+
+/* Forzar texto legible donde pudo ponerse negro */
+body.dark-theme,
+body.dark-theme h1, body.dark-theme h2, body.dark-theme h3, 
+body.dark-theme h4, body.dark-theme p, body.dark-theme span,
+body.dark-theme a, body.dark-theme li, body.dark-theme label,
+body.dark-theme input, body.dark-theme textarea, body.dark-theme select {
+  color: var(--dm-text) !important;
+}
+
+/* Restaurar color del título de receta y categoría (más vivo) */
+body.dark-theme .receta-title {
+  color: #eaf6f0 !important; /* tono claro pero suave */
+  text-shadow: 0 1px 0 rgba(0,0,0,0.55);
+}
+body.dark-theme .receta-category {
+  background: rgba(47,180,143,0.12) !important;
+  color: var(--dm-accent) !important;
+  font-weight: 700;
+  border: 1px solid rgba(47,180,143,0.12);
+}
+
+/* Usuario (nombre / institución) visible y con color distintivo */
+body.dark-theme #usuario-info {
+  background: linear-gradient(180deg, rgba(12,18,16,0.72), rgba(8,12,10,0.64)) !important;
+  border: 1px solid rgba(255,255,255,0.04);
+  color: var(--dm-text);
+}
+body.dark-theme #usuario-info #nombre-usuario {
+  color: #ffd6e0 !important; /* acento cálido para el nombre */
+  font-weight: 800;
+}
+body.dark-theme #usuario-info #institucion-usuario {
+  color: #9be6b9 !important; /* acento verde pálido para institución */
+  font-weight: 700;
+}
+
+/* Header H1 y subtítulos: conservar acento y contraste */
+body.dark-theme header h1, body.dark-theme .portada-titulo {
+  color: #ffd6e0 !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+
+/* Botones principales: asegurar texto claro y no negro */
+body.dark-theme .btn, body.dark-theme button {
+  color: #0b0f10 !important;
+}
+
+/* Inputs placeholders legibles */
+body.dark-theme input::placeholder,
+body.dark-theme textarea::placeholder {
+  color: rgba(230,240,238,0.48) !important;
+}
+
+/* ------------------------------
+   Cronograma: paleta "oscura pero colorida"
+   ------------------------------ */
+
+/* Asegurar fondo del contenedor de dias */
+body.dark-theme .cronograma {
+  background: linear-gradient(180deg, rgba(7,10,11,0.56), rgba(10,14,13,0.6)) !important;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Base de dia (estado no usado) */
+body.dark-theme .dias-container .dia {
+  background: rgba(255,255,255,0.02) !important;
+  color: rgba(235,245,242,0.72) !important;
+  border: 1px solid rgba(255,255,255,0.04) !important;
+}
+
+/* Estilos compartidos para .used (forma, sombra, check) */
+body.dark-theme .dias-container .dia.used {
+  color: #fff !important;
+  transform: translateY(-6px) scale(1.06);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+  border-width: 1.5px !important;
+}
+body.dark-theme .dias-container .dia.used::after {
+  color: rgba(255,255,255,0.98);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+/* 10 paletas oscuras y coloridas (no negro), repetitivas */
+/* 1 - deep-rose */
+body.dark-theme .dias-container .dia:nth-child(10n+1).used {
+  background: linear-gradient(90deg,#7a2b32,#b63b3f); border-color: rgba(182,59,63,0.18);
+}
+/* 2 - deep-amber */
+body.dark-theme .dias-container .dia:nth-child(10n+2).used {
+  background: linear-gradient(90deg,#8f6b17,#c79c2f); border-color: rgba(199,156,47,0.14);
+  color: #0f0b02;
+}
+/* 3 - deep-emerald */
+body.dark-theme .dias-container .dia:nth-child(10n+3).used {
+  background: linear-gradient(90deg,#0f5d45,#2fa07a); border-color: rgba(47,160,122,0.14);
+}
+/* 4 - deep-cobalt */
+body.dark-theme .dias-container .dia:nth-child(10n+4).used {
+  background: linear-gradient(90deg,#14375b,#2f6fbf); border-color: rgba(47,111,191,0.12);
+}
+/* 5 - deep-purple */
+body.dark-theme .dias-container .dia:nth-child(10n+5).used {
+  background: linear-gradient(90deg,#4b2468,#7a4fb3); border-color: rgba(122,79,179,0.12);
+}
+/* 6 - deep-cerise */
+body.dark-theme .dias-container .dia:nth-child(10n+6).used {
+  background: linear-gradient(90deg,#7b2e4b,#b85b80); border-color: rgba(184,91,128,0.12);
+}
+/* 7 - deep-golden */
+body.dark-theme .dias-container .dia:nth-child(10n+7).used {
+  background: linear-gradient(90deg,#6b4a10,#d6a93a); border-color: rgba(214,169,58,0.12);
+  color: #111008;
+}
+/* 8 - deep-teal */
+body.dark-theme .dias-container .dia:nth-child(10n+8).used {
+  background: linear-gradient(90deg,#0b5b63,#2ba6a8); border-color: rgba(43,166,168,0.12);
+}
+/* 9 - deep-lime */
+body.dark-theme .dias-container .dia:nth-child(10n+9).used {
+  background: linear-gradient(90deg,#3d5a12,#85b63d); border-color: rgba(133,182,61,0.12);
+  color: #071204;
+}
+/* 10 - deep-indigo */
+body.dark-theme .dias-container .dia:nth-child(10n+10).used {
+  background: linear-gradient(90deg,#3a2a6a,#7f64d6); border-color: rgba(127,100,214,0.12);
+}
+
+/* Añadir sutil borde iluminado alrededor del conjunto de dias (más visible en dark) */
+body.dark-theme .dias-container-wrapper,
+body.dark-theme .cronograma .dias-container {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02), 0 6px 28px rgba(0,0,0,0.6);
+  border-radius: 12px;
+}
+
+/* Forzar contraste en botones dentro del modal detalle (evitar negro) */
+body.dark-theme #detalle-receta .receta-actions .btn-primary {
+  background: linear-gradient(90deg,#2fb48f,#1f8f6f) !important;
+  color: #f8fff7 !important;
+}
+body.dark-theme #detalle-receta .receta-actions .btn-danger {
+  background: linear-gradient(90deg,#ff6b6b,#ff927a) !important;
+  color: #fff !important;
+}
+
+/* Restaurar color de secciones pequeñas que quedaron negros */
+body.dark-theme .detalle-section p, 
+body.dark-theme .detalle-section li, 
+body.dark-theme .comentario .texto {
+  color: rgba(230,245,240,0.92) !important;
+}
+
+/* Forzar color de iconos (por ejemplo corazon, fullscreen) para que no salgan negros */
+body.dark-theme .fa, body.dark-theme .fas, body.dark-theme .far {
+  color: var(--dm-accent-2) !important;
+}
+
+/* Small screens: asegurar que usuario info siga visible */
+@media (max-width: 700px) {
+  body.dark-theme #usuario-info {
+    background: linear-gradient(180deg, rgba(12,16,14,0.7), rgba(8,10,9,0.6)) !important;
+    color: var(--dm-text) !important;
+  }
+}
+
+/* End of dark-mode fixes patch */
+/* Categoría Relajación */
+#nav-menu a[data-category="relajacion"] { 
+  border-color: #9b59b6; 
+  background: #f4e6ff; 
+  color: #5e3a94;
+}
+
+#nav-menu a[data-category="relajacion"].active,
+#nav-menu a[data-category="relajacion"]:hover {
+  background: linear-gradient(90deg, #e7c6ff 70%, #d4b5ff 100%);
+  color: #3a1a6b;
+  box-shadow: 0 0 0 2.5px #fffbe6, 0 5px 24px #9b59b644;
+}
+
+/* Color para carpeta de recetas (si usas) */
+.carpeta-receta.relajacion {
+  --receta-bg: linear-gradient(120deg, rgba(155,89,182,0.7), rgba(108,52,131,0.42));
+}
+/* Categoría Control de Peso */
+#nav-menu a[data-category="peso"] { 
+  border-color: #ff6b35; 
+  background: #ffe6d5; 
+  color: #b85a2a;
+}
+
+#nav-menu a[data-category="peso"].active,
+#nav-menu a[data-category="peso"]:hover {
+  background: linear-gradient(90deg, #ffe6d5 70%, #ffd4b3 100%);
+  color: #7a3d1f;
+  box-shadow: 0 0 0 2.5px #fffbe6, 0 5px 24px #ff6b3544;
+}
+
+.carpeta-receta.peso {
+  --receta-bg: linear-gradient(120deg, rgba(255,107,53,0.7), rgba(184,90,42,0.42));
+}
+/* ============================================
+   OPTIMIZACIÓN MÓVIL - RECETAS CASERAS
+   ============================================ */
+
+/* --- NAV BAR FIJO Y SCROLLABLE --- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--bg-header);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+#nav-menu {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 5px;
+    gap: 6px;
+    scrollbar-width: none; /* Firefox */
+}
+
+#nav-menu::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+#nav-menu li {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+#nav-menu a {
+    display: inline-block;
+    white-space: nowrap;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    border-radius: 20px;
+}
+
+/* --- GRID DE RECETAS RESPONSIVE --- */
+.recetas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 16px;
+}
+
+.receta-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+}
+
+.receta-img {
+    height: 160px;
+    object-fit: cover;
+}
+
+.receta-info {
+    padding: 12px;
+}
+
+.receta-title {
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.receta-actions {
+    gap: 6px;
+}
+
+.receta-actions .btn {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+}
+
+/* --- MODAL OPTIMIZADO --- */
+.modal-content {
+    width: 95%;
+    max-width: 600px;
+    margin: 5% auto;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.detalle-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.detalle-img {
+    width: 100%;
+    max-width: 300px;
+    height: 200px;
+    margin-right: 0;
+    margin-bottom: 15px;
+}
+
+/* --- CRONOGRAMA COMPACTO --- */
+.dias-container .dia {
+    width: 38px;
+    height: 38px;
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   MEDIA QUERIES - CELULAR (≤768px)
+   ============================================ */
+@media (max-width: 768px) {
+    /* Header más compacto */
+    header h1 {
+        font-size: 1.3rem;
+        margin-right: 1rem;
+    }
+    
+    /* Nav scrollable horizontal */
+    #nav-menu {
+        padding: 6px 10px;
+        gap: 4px;
+    }
+    
+    #nav-menu a {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+    
+    /* Grid 2 columnas en tablets */
+    .recetas-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 12px;
+    }
+    
+    .receta-img {
+        height: 140px;
+    }
+    
+    .receta-title {
+        font-size: 0.95rem;
+    }
+    
+    /* Modal full-width */
+    .modal-content {
+        width: 98%;
+        margin: 2% auto;
+        padding: 15px;
+    }
+    
+    .detalle-img {
+        height: 180px;
+    }
+    
+    .dias-container .dia {
+        width: 35px;
+        height: 35px;
+        font-size: 0.85rem;
+    }
+}
+
+/* ============================================
+   MEDIA QUERIES - MÓVIL PEQUEÑO (≤480px)
+   ============================================ */
+@media (max-width: 480px) {
+    /* Header ultra compacto */
+    header {
+        padding: 8px 0;
+    }
+    
+    header h1 {
+        font-size: 1.1rem;
+    }
+    
+    /* Nav más pequeño */
+    #nav-menu a {
+        padding: 5px 10px;
+        font-size: 0.8rem;
+    }
+    
+    /* Grid 1 columna */
+    .recetas-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 10px;
+    }
+    
+    .receta-card {
+        border-radius: 10px;
+    }
+    
+    .receta-img {
+        height: 180px;
+    }
+    
+    .receta-info {
+        padding: 10px;
+    }
+    
+    .receta-title {
+        font-size: 1rem;
+    }
+    
+    .receta-category {
+        font-size: 0.75rem;
+        padding: 2px 8px;
+    }
+    
+    /* Botones de acción */
+    .receta-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .receta-actions .btn {
+        flex: 1;
+        min-width: 100px;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    
+    /* Modal */
+    .modal-content {
+        width: 100%;
+        margin: 0;
+        border-radius: 0;
+        max-height: 100vh;
+    }
+    
+    .detalle-img {
+        height: 200px;
+    }
+    
+    .detalle-section {
+        padding: 12px;
+    }
+    
+    .detalle-section h3 {
+        font-size: 1.1rem;
+    }
+    
+    /* Cronograma */
+    .dias-container {
+        gap: 6px;
+    }
+    
+    .dias-container .dia {
+        width: 32px;
+        height: 32px;
+        font-size: 0.8rem;
+    }
+    
+    /* Comentarios */
+    .nuevo-comentario textarea {
+        min-height: 80px;
+        font-size: 0.9rem;
+    }
+    
+    /* Portada */
+    .portada-contenido {
+        padding: 20px 15px;
+        border-radius: 20px;
+    }
+    
+    .portada-titulo {
+        font-size: 1.5rem;
+    }
+    
+    .portada-btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+}
+
+/* ============================================
+   MEDIA QUERIES - MÓVIL MUY PEQUEÑO (≤360px)
+   ============================================ */
+@media (max-width: 360px) {
+    header h1 {
+        font-size: 1rem;
+    }
+    
+    #nav-menu a {
+        padding: 4px 8px;
+        font-size: 0.75rem;
+    }
+    
+    .receta-img {
+        height: 160px;
+    }
+    
+    .receta-actions .btn {
+        min-width: 80px;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+}
+
+/* ============================================
+   CATEGORÍAS - SCROLL HORIZONTAL MEJORADO
+   ============================================ */
+.categorias-container {
+    position: sticky;
+    top: 60px;
+    background: var(--bg-color);
+    z-index: 999;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.categorias-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 0 10px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.categorias-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.categoria-chip {
+    flex: 0 0 auto;
+    padding: 6px 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.categoria-chip.active {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+/* ============================================
+   BOTÓN FLOTANTE PARA CATEGORÍAS (OPCIONAL)
+   ============================================ */
+.categorias-toggle {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 998;
+}
+
+@media (max-width: 480px) {
+    .categorias-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* ============================================
+   MEJORAS DE ACCESIBILIDAD TÁCTIL
+   ============================================ */
+@media (max-width: 768px) {
+    /* Áreas táctiles más grandes */
+    .btn, button, a {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* Sin hover en móvil (usar active) */
+    .receta-card:hover {
+        transform: none;
+    }
+    
+    .receta-card:active {
+        transform: scale(0.98);
+    }
+    
+    /* Scroll suave */
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* ============================================
+   DARK MODE - AJUSTES MÓVIL
+   ============================================ */
+@media (max-width: 480px) {
+    body.dark-theme .modal-content {
+        background: linear-gradient(180deg, rgba(14,16,17,0.95), rgba(11,13,15,0.97));
+    }
+    
+    body.dark-theme .receta-card {
+        background: linear-gradient(180deg, rgba(18,20,23,0.8), rgba(14,16,18,0.85));
+    }
+}
